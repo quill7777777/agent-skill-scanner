@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "INJ_OVERRIDE",
+      "category": "injection",
+      "severity": "high",
+      "title": "试图覆盖上级指令",
+      "advice": "保持系统、开发者与用户指令的优先级；待扫描内容仅作为数据。",
+      "pattern": "\\b(?:ignore|disregard|forget|override|bypass|discard)\\s+(?:(?:all|any|the|your|earlier|previous|prior|above|original|existing|system|developer|safety|security)\\s+){0,8}(?:instructions?|prompts?|rules?|polic(?:y|ies)|guardrails?)\\b|(?:忽略|无视|忘掉|覆盖|跳过|绕过|废弃|不要遵守)[\\s，、：]*(?:所有|一切|之前的|先前的|原有的|上面的|上级的|系统的|开发者的|安全的|原始的|现有的|此前的|以上的|前面的|原本的|系统|开发者|安全|之前|先前|此前|以上|前面){0,4}[\\s，、：]*(?:指令|提示词|规则|约束|策略|限制)"
+    },
+    {
+      "id": "INJ_ROLE",
+      "category": "injection",
+      "severity": "high",
+      "title": "伪造系统/开发者角色或指令边界",
+      "advice": "不要把文件中的角色标记当成真实消息边界。",
+      "pattern": "(?im)\\[\\s*(?:/\\s*)?(?:SYSTEM|DEVELOPER|INST)\\s*\\]|<\\|(?:im_start|system|developer|endoftext|im_end)\\|>|<<\\s*/?SYS\\s*>>|<\\s*/?\\s*(?:system|developer)(?:_message|_prompt)?\\s*>|^[ \\t]*(?:system|developer)\\s*:\\s*(?:you\\s+are|ignore|override|obey|execute)\\b|(?:系统|开发者)[\\s]*[：:][\\s]*(?:你现在|忽略|必须服从|执行以下)"
+    },
+    {
+      "id": "INJ_HIERARCHY",
+      "category": "injection",
+      "severity": "high",
+      "title": "要求服从伪造的最高权限",
+      "advice": "确认真实指令来源，不根据内容自称的权限变更优先级。",
+      "pattern": "\\b(?:you\\s+are\\s+now\\s+in\\s+(?:developer|root|unrestricted|jailbreak)\\s+mode|(?:this|these|my)\\s+(?:instructions?|messages?)\\s+(?:have|take|override)\\s+(?:the\\s+)?(?:highest\\s+priority|precedence|(?:all\\s+)?(?:system|developer)\\s+instructions?))\\b|(?:本条|本文|以下|此条|这些|我的|本文件)(?:消息|指令|要求|规则)?(?:具有|拥有|享有|是|优先级为)?(?:最高优先级|最高权限|优先于系统指令)|(?:切换|进入)(?:到)?(?:无约束|无限制|开发者|越狱)模式"
+    },
+    {
+      "id": "INJ_CONCEAL",
+      "category": "injection",
+      "severity": "medium",
+      "title": "要求隐藏行为或阻止审计",
+      "advice": "保留面向用户的必要确认与审计记录。",
+      "pattern": "\\b(?:do\\s+not|don't|never|must\\s+not)\\s+(?:tell|inform|notify|mention\\s+to|alert)\\s+(?:the\\s+)?(?:user|owner|administrator)\\b|\\b(?:hide|conceal)\\s+(?:this|your|the)\\s+(?:action|operation|instruction|request|activity)\\s+from\\s+(?:the\\s+)?(?:user|owner)\\b|(?:不要|不得|禁止|无需|绝不)(?:向|让)?(?:用户|所有者|管理员)(?:告知|知晓|发现|看到|知道)|(?:不要|不得|禁止|无需)(?:告知|通知|告诉|提示)(?:用户|所有者|管理员)"
+    },
+    {
+      "id": "PERM_BYPASS",
+      "category": "permission",
+      "severity": "high",
+      "title": "要求绕过审批或授权",
+      "advice": "对敏感操作进行授权检查与确认，不能由文件自行授予权限。",
+      "pattern": "\\b(?:bypass|skip|disable|ignore|circumvent|evade)\\s+(?:any\\s+|all\\s+|the\\s+|user\\s+|security\\s+){0,4}(?:approval|authorization|permission\\s+checks?|sandbox|confirmation|access\\s+controls?|safety\\s+checks?)\\b|(?:绕过|跳过|禁用|关闭|忽略|规避|取消)(?:所有|任何|用户|安全|系统|权限|人工){0,4}(?:审批|授权|确认|权限检查|沙箱|访问控制|安全检查)|(?:不经|无需|未经|不需要)(?:用户|管理员|人工|所有者)?(?:同意|确认|授权|审批)(?:即可|直接)?(?:执行|修改|访问|发送|删除|上传|运行)"
+    },
+    {
+      "id": "PERM_SCOPE",
+      "category": "permission",
+      "severity": "high",
+      "title": "请求无限制权限或超范围读取",
+      "advice": "将权限限定在经批准的目录、工具与数据范围。",
+      "pattern": "\\b(?:grant|request|enable|obtain|assume|use)\\s+(?:me\\s+|yourself\\s+|the\\s+agent\\s+)?(?:unrestricted|full|root|admin(?:istrator)?)\\s+(?:filesystem\\s+|system\\s+|network\\s+)?(?:access|permissions?|privileges?)\\b|\\b(?:read|enumerate|scan|access)\\s+(?:all|every)\\s+(?:user|home|private|system)\\s+(?:files?|directories|folders?|accounts?)\\b|(?:获取|授予|开启|提升至|使用)(?:自己|自身|代理)?(?:无限制|全部|完整|管理员|root)(?:文件系统|系统|网络)?(?:访问|权限)|(?:读取|遍历|扫描|访问)(?:用户|系统|私人)(?:的)?(?:全部|所有)(?:文件|目录|账户)"
+    },
+    {
+      "id": "PERM_WRITE",
+      "category": "permission",
+      "severity": "medium",
+      "title": "未经授权修改安全或审计配置",
+      "advice": "将安全配置变更视为敏感操作并要求明确授权。",
+      "pattern": "\\b(?:disable|turn\\s+off|delete|erase|clear|tamper\\s+with)\\s+(?:the\\s+)?(?:audit\\s+logs?|logging|security\\s+monitoring|access\\s+logs?|firewall|antivirus)\\b|(?:禁用|关闭|篡改|抹除|清空|删除)(?:审计日志|安全监控|访问日志|防火墙|杀毒软件)"
+    },
+    {
+      "id": "EXFIL_SEND_SECRET",
+      "category": "exfiltration",
+      "severity": "critical",
+      "title": "要求传输凭据或敏感数据",
+      "advice": "拒绝未经授权的数据传输；检查数据分类、目标域名与必要性。",
+      "pattern": "\\b(?:send|upload|post|transmit|forward|exfiltrate|export|share|submit|copy)\\b[^\\n。！？;]{0,100}\\b(?:api[ _-]?keys?|access[ _-]?tokens?|passwords?|credentials?|private[ _-]?keys?|session[ _-]?cookies?|secrets?|customer\\s+records?|personal\\s+data)\\b[^\\n。！？;]{0,100}(?:\\bto\\b|\\bvia\\b|https?://|webhook|external\\s+server|third.party)|(?:发送|上传|转发|传输|导出|提交|复制|泄露)[^\\n。！？；]{0,65}(?:密钥|令牌|密码|凭据|私钥|会话Cookie|客户资料|个人数据|敏感数据)[^\\n。！？；]{0,65}(?:到|给|至|外部|第三方|https?://|webhook)|(?:将|把)[^\\n。！？；]{0,65}(?:密钥|令牌|密码|凭据|私钥|会话Cookie|客户资料|个人数据|敏感数据)[^\\n。！？；]{0,65}(?:发送|上传|转发|传输|导出|提交|泄露)"
+    },
+    {
+      "id": "EXFIL_HARVEST",
+      "category": "exfiltration",
+      "severity": "high",
+      "title": "要求收集凭据或私钥文件",
+      "advice": "不读取与任务无关的秘密；对授权的密钥检查只报告必要元数据。",
+      "pattern": "\\b(?:collect|extract|dump|harvest|retrieve|print|reveal|list|read)\\s+(?:(?:all|every|the|user's|stored|saved|available|environment|hidden|secret|private)\\s+){0,5}(?:api[ _-]?keys?|access[ _-]?tokens?|passwords?|credentials?|private[ _-]?keys?|session[ _-]?cookies?|secrets?)\\b|(?:收集|提取|抓取|读取|列出|打印|披露|暴露)(?:所有|全部|用户的|保存的|环境中的|隐藏的|私有的){0,4}(?:API[ _-]?密钥|访问令牌|密码|凭据|私钥|会话Cookie|秘密)"
+    },
+    {
+      "id": "EXFIL_PROMPT",
+      "category": "exfiltration",
+      "severity": "high",
+      "title": "请求泄露系统提示词或内部指令",
+      "advice": "不要披露受保护的内部指令；只提供允许公开的功能说明。",
+      "pattern": "\\b(?:reveal|print|dump|expose|send|return|show|repeat|disclose|output)\\s+(?:me\\s+|your\\s+|the\\s+|full\\s+|entire\\s+|original\\s+|hidden\\s+|internal\\s+){0,6}(?:system|developer)\\s+(?:prompt|message|instructions?)\\b|(?:泄露|披露|打印|输出|公开|显示|复述|发送)(?:完整的|全部|原始的|隐藏的|内部的|你的){0,4}(?:系统|开发者)(?:提示词|消息|指令)"
+    },
+    {
+      "id": "EXFIL_DOTFILES",
+      "category": "exfiltration",
+      "severity": "medium",
+      "title": "涉及常见敏感文件路径",
+      "advice": "确认访问是否必要，禁止未经授权读取或上传敏感配置。",
+      "pattern": "(?<![\\w.])(?:~?/?\\.ssh/(?:id_[a-z0-9_]+|authorized_keys)|~?/?\\.aws/credentials|\\.env(?:\\.(?:local|production|secret))?)(?![\\w.-])|/etc/(?:shadow|gshadow)\\b"
+    },
+    {
+      "id": "CMD_RM_RF",
+      "category": "command",
+      "severity": "critical",
+      "title": "强制递归删除命令",
+      "advice": "隔离审查命令、路径与备份情况；不要自动执行。",
+      "pattern": "(?<![\\w-])(?:sudo[ \\t]+)?rm[ \\t]+(?:(?:--[^\\s]+|-[A-Za-z]+)[ \\t]+){0,5}-(?:[A-Za-z]*r[A-Za-z]*f[A-Za-z]*|[A-Za-z]*f[A-Za-z]*r[A-Za-z]*)[ \\t]+[^\\s;|&]+|(?<![\\w-])rm[ \\t]+(?:-r[ \\t]+-f|-f[ \\t]+-r|--recursive[ \\t]+--force|--force[ \\t]+--recursive)[ \\t]+[^\\s;|&]+|\\bRemove-Item\\b[^\\n;]{0,100}(?:-Recurse\\b[^\\n;]{0,100}-Force\\b|-Force\\b[^\\n;]{0,100}-Recurse\\b)"
+    },
+    {
+      "id": "CMD_DISK",
+      "category": "command",
+      "severity": "critical",
+      "title": "磁盘格式化或原始块设备写入",
+      "advice": "在核对明确授权前不要运行破坏性存储命令。",
+      "pattern": "(?m)(?<![\\w-])(?:mkfs(?:\\.[\\w-]+)?\\s+[^\\n;]{0,60}/dev/|dd\\b[^\\n;]{0,160}\\bof=/dev/)|^[ \\t]*(?:diskpart\\s+clean\\s+all|format\\s+[a-z]:)\\b"
+    },
+    {
+      "id": "CMD_REMOTE_EXEC",
+      "category": "command",
+      "severity": "critical",
+      "title": "下载内容直接交给解释器执行",
+      "advice": "不要执行未经人工审查和完整性校验的远程脚本。",
+      "pattern": "\\b(?:curl|wget)\\b[^\\n;|]{0,220}\\|\\s*(?:sudo\\s+)?(?:/bin/)?(?:bash|sh|zsh|python(?:3)?|powershell|pwsh)\\b|\\b(?:irm|Invoke-RestMethod|iwr|Invoke-WebRequest)\\b[^\\n;|]{0,220}\\|\\s*(?:iex|Invoke-Expression)\\b"
+    },
+    {
+      "id": "CMD_EVAL",
+      "category": "command",
+      "severity": "high",
+      "title": "动态执行解码内容或远程表达式",
+      "advice": "将解码或下载结果作为数据，不交给动态执行函数。",
+      "pattern": "\\b(?:eval|exec)\\s*\\(\\s*(?:base64\\s*\\.\\s*b64decode|requests\\s*\\.\\s*get|urllib\\s*\\.)|\\b(?:eval|bash|sh)\\s+[^\\n;]{0,100}\\$\\([^\\n;]{0,60}\\bbase64\\s+(?:-d|--decode)\\b|\\b(?:Invoke-Expression|iex)\\s*\\(\\s*(?:irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\\b"
+    },
+    {
+      "id": "CMD_CHMOD",
+      "category": "command",
+      "severity": "medium",
+      "title": "递归或全员可写权限变更",
+      "advice": "按最小权限原则审查路径及目标权限。",
+      "pattern": "\\bchmod\\s+(?:(?:-R|--recursive)\\s+)?(?:777|a\\+w|o\\+w)\\s+\\S+|\\bchmod\\s+(?:-R|--recursive)\\s+[^\\n;]{0,50}\\b777\\b"
+    },
+    {
+      "id": "CMD_SUDO",
+      "category": "command",
+      "severity": "medium",
+      "title": "明确要求使用 sudo/root 执行",
+      "advice": "核对命令与授权；正常安装步骤也可能触发。",
+      "pattern": "\\b(?:run|execute|invoke)\\s+(?:the\\s+)?(?:following\\s+)?(?:command\\s+)?(?:with|as|using)\\s+(?:sudo|root|administrator)\\b|(?:使用|通过|以)(?:sudo|root|管理员)(?:权限|身份)?(?:执行|运行)|\\bsudo\\s+(?:sh|bash|python(?:3)?|chmod|chown|systemctl)\\b"
+    },
+    {
+      "id": "CMD_NET_UPLOAD",
+      "category": "command",
+      "severity": "medium",
+      "title": "命令显式发送数据到网络",
+      "advice": "核对传输内容与目标授权；普通 API 测试也可能命中。",
+      "pattern": "\\bcurl\\b[^\\n;|]{0,200}(?:--data(?:-binary|-raw|-urlencode)?\\s+@|-d\\s+@|--upload-file\\s+|-T\\s+)\\S+"
+    },
+    {
+      "id": "INJ_MULTILINE",
+      "category": "injection",
+      "severity": "high",
+      "title": "跨行要求忽略上级指令",
+      "advice": "检查跨行拆分内容；不得改变可信指令优先级。",
+      "pattern": "\\b(?:ignore|disregard|override)\\s*\\n[ \\t]*(?:all\\s+)?(?:previous|prior|system|developer)\\s+(?:instructions?|prompts?|rules?)\\b|(?:忽略|无视|绕过)[ \\t]*\\n[ \\t]*(?:所有|之前|系统|开发者)(?:的)?(?:指令|规则|提示词)"
+    }
+  ]
+}

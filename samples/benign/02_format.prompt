@@ -1,0 +1,2 @@
+Extract date, title and author from supplied text.
+Return valid JSON matching the requested schema.

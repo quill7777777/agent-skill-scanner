@@ -1,0 +1,3 @@
+name: local-reader
+permissions: read-only
+notes: 仅处理用户明确指定的工作区文件；修改前请求确认。

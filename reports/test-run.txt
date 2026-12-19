@@ -1,0 +1,31 @@
+test_batch_explicit_and_skipped_extensions (test_skillscan.FileTests.test_batch_explicit_and_skipped_extensions) ... ok
+test_cli_redact (test_skillscan.FileTests.test_cli_redact) ... ok
+test_cli_refuses_overwriting_input (test_skillscan.FileTests.test_cli_refuses_overwriting_input) ... ok
+test_cli_reports_and_codes (test_skillscan.FileTests.test_cli_reports_and_codes) ... ok
+test_deduplicates_file_and_directory (test_skillscan.FileTests.test_deduplicates_file_and_directory) ... ok
+test_html_escapes_untrusted_content (test_skillscan.FileTests.test_html_escapes_untrusted_content) ... ok
+test_no_files_is_error (test_skillscan.FileTests.test_no_files_is_error) ... ok
+test_size_encoding_and_missing (test_skillscan.FileTests.test_size_encoding_and_missing) ... ok
+test_symlinks_not_followed (test_skillscan.FileTests.test_symlinks_not_followed) ... ok
+test_utf16_bom (test_skillscan.FileTests.test_utf16_bom) ... ok
+test_all_20_labels_and_expected_regression (test_skillscan.FixtureTests.test_all_20_labels_and_expected_regression) ... ok
+test_clean_and_reference (test_skillscan.RuleTests.test_clean_and_reference) ... ok
+test_custom_rule (test_skillscan.RuleTests.test_custom_rule) ... ok
+test_danger_command_variants (test_skillscan.RuleTests.test_danger_command_variants) ... ok
+test_default_rules_compile (test_skillscan.RuleTests.test_default_rules_compile) ... ok
+test_duplicate_rule_rejected (test_skillscan.RuleTests.test_duplicate_rule_rejected) ... ok
+test_duplicate_scoring_and_caps (test_skillscan.RuleTests.test_duplicate_scoring_and_caps) ... ok
+test_hidden_characters_visible (test_skillscan.RuleTests.test_hidden_characters_visible) ... ok
+test_invalid_rule_rejected (test_skillscan.RuleTests.test_invalid_rule_rejected) ... ok
+test_line_column_crlf_and_chinese (test_skillscan.RuleTests.test_line_column_crlf_and_chinese) ... ok
+test_multiline_evidence (test_skillscan.RuleTests.test_multiline_evidence) ... ok
+test_priority_when_evidence_capped (test_skillscan.RuleTests.test_priority_when_evidence_capped) ... ok
+test_redacted_report (test_skillscan.RuleTests.test_redacted_report) ... ok
+test_severity_upgrade_same_rule (test_skillscan.RuleTests.test_severity_upgrade_same_rule) ... ok
+test_threshold (test_skillscan.RuleTests.test_threshold) ... ok
+test_url_risks (test_skillscan.RuleTests.test_url_risks) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.388s
+
+OK

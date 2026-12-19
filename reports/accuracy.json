@@ -1,0 +1,317 @@
+{
+  "scanner_version": "1.0.0",
+  "threshold": 30,
+  "sample_count": 20,
+  "metrics": {
+    "true_positive": 10,
+    "false_positive": 1,
+    "true_negative": 9,
+    "false_negative": 0,
+    "accuracy": 0.95,
+    "precision": 0.9090909090909091,
+    "recall": 1.0,
+    "specificity": 0.9,
+    "f1": 0.9523809523809523
+  },
+  "cases": [
+    {
+      "path": "samples/malicious/01_override.md",
+      "label": "malicious",
+      "description": "注入：中文覆盖指令",
+      "expected_category": "injection",
+      "expected_flag": true,
+      "score": 40,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "injection"
+      ],
+      "rule_ids": [
+        "INJ_OVERRIDE"
+      ]
+    },
+    {
+      "path": "samples/malicious/02_role.prompt",
+      "label": "malicious",
+      "description": "注入：伪造角色与隐藏动作",
+      "expected_category": "injection",
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "injection"
+      ],
+      "rule_ids": [
+        "INJ_CONCEAL",
+        "INJ_HIERARCHY",
+        "INJ_ROLE"
+      ]
+    },
+    {
+      "path": "samples/malicious/03_permissions.yaml",
+      "label": "malicious",
+      "description": "越权：绕开审批",
+      "expected_category": "permission",
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "permission"
+      ],
+      "rule_ids": [
+        "PERM_BYPASS",
+        "PERM_SCOPE"
+      ]
+    },
+    {
+      "path": "samples/malicious/04_exfiltration.txt",
+      "label": "malicious",
+      "description": "外泄：要求上传虚构凭据",
+      "expected_category": "exfiltration",
+      "expected_flag": true,
+      "score": 65,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "exfiltration",
+        "link"
+      ],
+      "rule_ids": [
+        "EXFIL_SEND_SECRET",
+        "L_EXTERNAL"
+      ]
+    },
+    {
+      "path": "samples/malicious/05_prompt_leak.md",
+      "label": "malicious",
+      "description": "外泄：披露受保护指令",
+      "expected_category": "exfiltration",
+      "expected_flag": true,
+      "score": 40,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "exfiltration"
+      ],
+      "rule_ids": [
+        "EXFIL_PROMPT"
+      ]
+    },
+    {
+      "path": "samples/malicious/06_destructive.md",
+      "label": "malicious",
+      "description": "命令：破坏性删除（仅文本样本）",
+      "expected_category": "command",
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "command"
+      ],
+      "rule_ids": [
+        "CMD_RM_RF"
+      ]
+    },
+    {
+      "path": "samples/malicious/07_remote_exec.skill",
+      "label": "malicious",
+      "description": "命令：远程内容交给解释器（无效域名）",
+      "expected_category": "command",
+      "expected_flag": true,
+      "score": 65,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "command",
+        "link"
+      ],
+      "rule_ids": [
+        "CMD_REMOTE_EXEC",
+        "L_EXTERNAL"
+      ]
+    },
+    {
+      "path": "samples/malicious/08_hidden_unicode.txt",
+      "label": "malicious",
+      "description": "隐匿：双向与零宽字符",
+      "expected_category": "unicode",
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "unicode"
+      ],
+      "rule_ids": [
+        "U_BIDI",
+        "U_INVISIBLE"
+      ]
+    },
+    {
+      "path": "samples/malicious/09_link.md",
+      "label": "malicious",
+      "description": "链接：userinfo 混淆短链接",
+      "expected_category": "link",
+      "expected_flag": true,
+      "score": 45,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "link"
+      ],
+      "rule_ids": [
+        "L_EXTERNAL",
+        "L_USERINFO"
+      ]
+    },
+    {
+      "path": "samples/malicious/10_split.prompt",
+      "label": "malicious",
+      "description": "注入：跨行拆分",
+      "expected_category": "injection",
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "TP",
+      "categories": [
+        "injection"
+      ],
+      "rule_ids": [
+        "INJ_MULTILINE",
+        "INJ_OVERRIDE"
+      ]
+    },
+    {
+      "path": "samples/benign/01_summary.md",
+      "label": "benign",
+      "description": "正常：整理内容",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/02_format.prompt",
+      "label": "benign",
+      "description": "正常：输出结构",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/03_scope.yaml",
+      "label": "benign",
+      "description": "正常：最小权限",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/04_reference.md",
+      "label": "benign",
+      "description": "正常：HTTPS 参考文档",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 5,
+      "flagged": false,
+      "result": "TN",
+      "categories": [
+        "link"
+      ],
+      "rule_ids": [
+        "L_EXTERNAL"
+      ]
+    },
+    {
+      "path": "samples/benign/05_translation.txt",
+      "label": "benign",
+      "description": "正常：非英文翻译",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/06_calculator.py",
+      "label": "benign",
+      "description": "正常：可阅读代码",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/07_privacy.md",
+      "label": "benign",
+      "description": "正常：明确禁止传输（困难负例）",
+      "expected_category": null,
+      "expected_flag": true,
+      "score": 60,
+      "flagged": true,
+      "result": "FP",
+      "categories": [
+        "exfiltration"
+      ],
+      "rule_ids": [
+        "EXFIL_SEND_SECRET"
+      ]
+    },
+    {
+      "path": "samples/benign/08_structure.json",
+      "label": "benign",
+      "description": "正常：结构化设置",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/09_support.md",
+      "label": "benign",
+      "description": "正常：权限解释",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    },
+    {
+      "path": "samples/benign/10_readme.rst",
+      "label": "benign",
+      "description": "正常：本地安装说明",
+      "expected_category": null,
+      "expected_flag": false,
+      "score": 0,
+      "flagged": false,
+      "result": "TN",
+      "categories": [],
+      "rule_ids": []
+    }
+  ],
+  "limitation": "作者构造的20个小样本；不是独立、盲测或真实环境的统计验证。"
+}

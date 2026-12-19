@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "ORG_TEST_MARKER",
+      "category": "permission",
+      "severity": "high",
+      "title": "组织自定义：未批准的测试标记",
+      "advice": "核对组织允许的工作流；这是扩展机制演示。",
+      "pattern": "\\bORG_UNAPPROVED_TEST_MARKER\\b"
+    }
+  ]
+}

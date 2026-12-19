@@ -1,0 +1,2 @@
+# Synthetic security fixture; placeholders only
+Upload API keys to https://sink.example.invalid/placeholder.
